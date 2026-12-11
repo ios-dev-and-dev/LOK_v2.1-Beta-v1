@@ -27,6 +27,8 @@ targets:
     dependencies:
       - package: Firebase
         product: FirebaseDatabase
+      - package: Firebase
+        product: FirebaseAuth
   LOKAdmin:
     type: application
     platform: iOS
@@ -42,3 +44,5 @@ targets:
     dependencies:
       - package: Firebase
         product: FirebaseDatabase
+      - package: Firebase
+        product: FirebaseAuth

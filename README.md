@@ -11,7 +11,9 @@
 ## Firebase
 兩個 App 沿用既有 Firebase 專案 `app-pig365-lokapp` 與既有 Realtime Database，不建立新專案、不要求更換資料庫。請將原本對應 App 的 `GoogleService-Info.plist` 分別放在 `LOK/GoogleService-Info.plist` 與 `LOKAdmin/GoogleService-Info.plist`。本 ZIP 不含該私密設定檔。
 
-目前程式讀取既有 `announcements`、`settings`、`system` 節點；Beta 另提供 `discussions`、`messages`、`points` 的資料模型與介面入口。請確認既有 RTDB Rules 已授權雙人帳號與管理員角色後再啟用寫入。未經既有規則驗證，不會自動改寫資料庫規則。
+兩個版本都連到同一 Firebase 專案與同一 Realtime Database。`Shared/CloudService.swift` 已加入 Firebase Authentication 登入、討論即時監聽/新增、訊息即時監聽/傳送，以及以 RTDB transaction 更新點數餘額與流水。這些是實際 Firebase SDK 呼叫，不是本機假資料。Beta 的 21 項其餘系統功能仍有部分屬於功能規劃/入口，不能視為全部完成。
+
+**啟用前必要條件：** 將原本兩個 App 各自的 `GoogleService-Info.plist` 放入指定位置；在既有 Firebase Authentication 中使用已建立的雙人帳號；並先核對既有 Realtime Database Rules。此包不會自行開放公開讀寫，也不會替你覆寫現有 Rules。點數交易雖在 RTDB 同一節點以 transaction 更新餘額及流水，仍必須由 Rules 限制管理員與可操作的對象。
 
 ## 產生 Xcode 專案
 在有 Xcode 與 XcodeGen 的 macOS 環境執行：
@@ -49,4 +51,5 @@ open LOK_Beta_v1.xcodeproj
 ## 重要限制
 - 本包是重建的原始碼基礎，不代表已在 Xcode / CodeMagic 完整編譯、簽署或實機驗證。
 - ActivityKit、WidgetKit、App Intents、SharePlay、Core Haptics、Metal、Spotlight 等功能需要各自的 Extension、Entitlements、裝置能力或額外整合；此版本提供功能入口與設計骨架，不宣稱所有系統整合已完成。
-- Beta 的討論、訊息與計點畫面目前為資料模型/介面基礎。雲端寫入需先依既有 RTDB 安全規則完成雙人身份與管理員授權，避免不安全寫入。
+- CloudService 提供實際雲端資料層 API；現有畫面尚未全部接上完整登入、錯誤處理與管理流程，不能宣稱整套產品已完成。
+- 本 ZIP 未包含帳號密碼、Firebase plist、憑證或 Provisioning Profile。
