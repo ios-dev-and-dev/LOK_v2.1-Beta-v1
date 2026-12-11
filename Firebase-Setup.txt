@@ -1,0 +1,5 @@
+將原有 Firebase plist 放到：
+- LOK/GoogleService-Info.plist
+- LOKAdmin/GoogleService-Info.plist
+
+不要把 plist 上傳到公開 repository。兩個 App 必須使用原本 app-pig365-lokapp 專案，不要建立新 Firebase 專案。
